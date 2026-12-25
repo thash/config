@@ -22,6 +22,18 @@ Then exec vim and call `:PlugInstall`.
 `Karabiner` directory -> `~/.config/karabiner/`
 
 
+## Ghostty
+
+Symlink `Ghostty/config.ghostty` to where Ghostty looks for its config on macOS.
+
+```bash
+$ ln -s "$(ghq root)/github.com/thash/config/Ghostty/config.ghostty" \
+     "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+```
+
+The `global:` hotkey needs the Accessibility permission for Ghostty.
+
+
 TODO
 ====================================
 
