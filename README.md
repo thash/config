@@ -24,11 +24,12 @@ Then exec vim and call `:PlugInstall`.
 
 ## Ghostty
 
-Symlink `Ghostty/config.ghostty` to where Ghostty looks for its config on macOS.
+Symlink the files in `Ghostty` to where Ghostty looks for its config on macOS.
+The config refers to the shader by a relative path, so both need a link.
 
 ```bash
-$ ln -s "$(ghq root)/github.com/thash/config/Ghostty/config.ghostty" \
-     "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+$ ln -s "$(ghq root)"/github.com/thash/config/Ghostty/* \
+     "$HOME/Library/Application Support/com.mitchellh.ghostty/"
 ```
 
 The `global:` hotkey needs the Accessibility permission for Ghostty.

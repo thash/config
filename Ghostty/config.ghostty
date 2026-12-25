@@ -10,3 +10,11 @@ keybind = global:f18=toggle_visibility
 
 # Restore windows and tabs after a restart.
 window-save-state = always
+
+# Cursor colors. Same green as the iTerm2 Default profile.
+cursor-color = #1eb04f
+cursor-text = #192330
+
+# Cursor trail. A fading streak follows the cursor when it jumps, like
+# iTerm2's "Animate Movement".
+custom-shader = cursor_trail.glsl
