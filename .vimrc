@@ -56,7 +56,7 @@ Plug 'Shougo/unite-outline'
 " \ }
 
 Plug 'Shougo/vimfiler'
-Plug 'Shougo/neocomplcache.vim'
+" Plug 'Shougo/neocomplcache.vim'
 Plug 'Sixeight/unite-grep'
 Plug 'Kocha/vim-unite-tig'
 
@@ -99,6 +99,7 @@ Plug 'cespare/vim-toml'                    , { 'for' : ['toml'] }
 Plug 'leafgarland/typescript-vim'          , { 'for' : ['typescript'] }
 Plug 'pangloss/vim-javascript'             , { 'for' : ['javascript'] }
 Plug 'hashivim/vim-terraform'              , { 'for' : ['terraform'] }
+
 
 
 
@@ -723,30 +724,30 @@ call vimfiler#set_execute_file('vim,rb,java,scm,clj,cljs,md,txt,js,haml,html,yml
 nnoremap <silent> ,vf :<C-u>VimFiler<CR>
 
 
-"" neocomplcache {{{2
-" disable AutoComplPop
-let g:acp_enableAtStartup = 0
-let g:neocomplcache_enable_at_startup = 1
-let g:neocomplcache_enable_smart_case = 1
-
-" Camel case completion be too slow.
-let g:neocomplcache_enable_camel_case_completion = 1
-
-" auto select first item
-let g:neocomplcache_enable_auto_select = 1
-let g:neocomplcache_min_syntax_length = 3
-
-" omni completion by <C-j>
-inoremap <expr> <C-j> &filetype == 'vim' ? "\<C-x>\<C-v>\<C-p>" : "\<C-x>\<C-o>\<C-p>"
-" finish completion by <CR>
-inoremap <expr><CR> pumvisible() ? neocomplcache#close_popup() : "<CR>"
-
-" Define keyword.
-if !exists('g:neocomplcache_keyword_patterns')
-    let g:neocomplcache_keyword_patterns = {}
-endif
-" don't cache Japanese
-let g:neocomplcache_keyword_patterns['default'] = '\h\w*'
+" "" neocomplcache {{{2
+" " disable AutoComplPop
+" let g:acp_enableAtStartup = 0
+" let g:neocomplcache_enable_at_startup = 1
+" let g:neocomplcache_enable_smart_case = 1
+" 
+" " Camel case completion be too slow.
+" let g:neocomplcache_enable_camel_case_completion = 1
+" 
+" " auto select first item
+" let g:neocomplcache_enable_auto_select = 1
+" let g:neocomplcache_min_syntax_length = 3
+" 
+" " omni completion by <C-j>
+" inoremap <expr> <C-j> &filetype == 'vim' ? "\<C-x>\<C-v>\<C-p>" : "\<C-x>\<C-o>\<C-p>"
+" " finish completion by <CR>
+" inoremap <expr><CR> pumvisible() ? neocomplcache#close_popup() : "<CR>"
+" 
+" " Define keyword.
+" if !exists('g:neocomplcache_keyword_patterns')
+"     let g:neocomplcache_keyword_patterns = {}
+" endif
+" " don't cache Japanese
+" let g:neocomplcache_keyword_patterns['default'] = '\h\w*'
 
 
 "" vim-fireplace {{{2
@@ -916,3 +917,9 @@ function! s:Jq(...)
     endif
     execute "%! jq \"" . l:arg . "\""
 endfunction
+
+
+
+" 2026 Oct - Claude pane
+set autoread
+autocmd FocusGained,BufEnter,CursorHold * checktime
