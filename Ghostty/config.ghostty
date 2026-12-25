@@ -7,3 +7,6 @@ background-blur = false
 # Hotkey. F18 shows or hides all windows, same as in iTerm2.
 # Needs the Accessibility permission to work while another app is focused.
 keybind = global:f18=toggle_visibility
+
+# Restore windows and tabs after a restart.
+window-save-state = always
