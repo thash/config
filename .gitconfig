@@ -13,9 +13,17 @@
   autocrlf = input
   editor = vim
   quotepath = false
+  pager = delta
 
 [log]
   date = iso
+
+[diff]
+    algorithm = histogram
+    colorMoved = zebra
+    colorMovedWS = allow-indentation-change
+    renames = true
+    mnemonicPrefix = true
 
 [alias]
     l  = log --stat --pretty=format:'%Cblue%h %Cgreen%cd %Cred%an %Creset%s %Cred%d%Creset'
@@ -33,9 +41,8 @@
     f = fetch
     g = grep
     cherry = cherry -v
-    # diff
     d  = diff
-    dm = diff master
+    dm = diff main
     dc = diff --cached
     d1 = diff HEAD~
     d2 = diff HEAD~~
@@ -46,13 +53,8 @@
 [apply]
   whitespace = nowarn
 
-[diff]
-	algorithm = patience
-
 [push]
 	default = simple
-
-[pull]
 
 [grep]
   lineNumber = true
@@ -66,5 +68,25 @@
 
 [ghq]
   root = ~/ghq
+
 [init]
 	defaultBranch = main
+
+# [interactive] diffFilter = difft # Don't use this config as it breaks `git add -p .`
+
+[delta]
+    side-by-side = false
+    line-numbers = false
+    keep-plus-minus-markers = true
+    navigate = true
+    # Use `delta --show-syntax-themes` to find themes
+    syntax-theme = GitHub
+
+[merge]
+    conflictstyle = zdiff3
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
