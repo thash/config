@@ -39,7 +39,6 @@ stty eof undef
 setopt aliases
 if [ `uname` = "Darwin" ];then
   alias ls='ls -vFG' sl='ls -vFG' la='ls -avFG' ll='ls -lhrtvFG' l='ls -lhrtvFG' alias y='ls -vFG'
-  alias sed='gsed'
 else
   alias ls='ls -vF --color' sl='ls -vF --color' la='ls -avF --color' ll='ls -lhrtvF --color' l='ls -lhrtvF --color'
 fi
@@ -136,7 +135,6 @@ function gstco { git checkout HEAD -- $(gstitem $1) }
 
 ### Set Options ### {{{2
 setopt auto_cd
-function chpwd() { ls }
 setopt auto_pushd
 setopt pushd_ignore_dups
 setopt correct
@@ -362,3 +360,5 @@ fi
 
 # load local settings {{{3
 if [[ -s $HOME/.zshrc.local ]]; then source $HOME/.zshrc.local; fi
+
+. "$HOME/.local/bin/env"
